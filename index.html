@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch Data</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<button onclick="loadData()">Fetch Data</button>
+<pre id="result"></pre>
+
+<script>
+  const client = window.supabase.createClient(
+    "https://fnrznznhfdpoghqxbvqt.supabase.co",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZucnpuem5oZmRwb2docXhidnF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI1MTIyMzgsImV4cCI6MjA3ODA4ODIzOH0.e6Zq554QLCAa5ZglsEcsT9-N7zqhZvUgy6u2FBFxrE4"
+  );
+
+  window.loadData = async function () {
+    const { data, error } = await client
+      .from("User_Test")
+      .select("*");
+
+    document.getElementById("result").textContent =
+      error ? error.message : JSON.stringify(data, null, 2);
+  }
+</script>
+
+</body>
+</html>
